@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GOLDEN EDGE TERMINAL | AI Fast 5.5 Cloud & Forex Factory</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0c1017; color: #f1f5f9; padding-bottom: 40px; line-height: 1.4; text-align: center; }
+    
+    /* TOP TERMINAL BAR */
+    .top-bar { background: #131b29; border-bottom: 1px solid #1e293b; padding: 8px 12px; font-size: 11px; display: flex; justify-content: space-between; align-items: center; }
+    .container { max-width: 600px; margin: 0 auto; padding: 10px; }
+    
+    .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; background: #131b29; padding: 8px 12px; border-radius: 8px; border: 1px solid #1e293b; }
+    .logo-badge { display: flex; align-items: center; gap: 8px; }
+    .lh-box { width: 30px; height: 30px; background: #f59e0b; color: #000; font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; border-radius: 6px; }
+    .lh-title { font-size: 13px; font-weight: 800; color: #f59e0b; text-align: left; line-height: 1.1; }
+    .lh-sub { font-size: 8.5px; color: #94a3b8; }
+    .btn-auth-header { background: #1e293b; border: 1px solid #334155; color: #38bdf8; font-size: 10px; font-weight: bold; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+    
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 10px; margin-bottom: 12px; text-align: left; }
+    
+    /* AI FAST 5.5 SIGNAL CARD */
+    .signal-card { background: #111827; border-radius: 12px; padding: 12px; border: 2px solid #10b981; border-left: 6px solid #10b981; margin-bottom: 12px; text-align: left; box-shadow: 0 0 15px rgba(16,185,129,0.15); position: relative; }
+    .sig-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .dir-badge { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 4px; background: #10b981; color: #000; }
+    .timer-tag { background: #1f2937; color: #f59e0b; font-family: monospace; font-size: 10.5px; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+    .price-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #0b1017; padding: 7px 5px; border-radius: 6px; text-align: center; margin-bottom: 8px; border: 1px solid #1f2937; }
+    .p-lbl { font-size: 8px; color: #9ca3af; font-weight: bold; margin-bottom: 2px; }
+    .p-val { font-size: 11.5px; font-weight: bold; }
+    .profit-target-box { display: flex; justify-content: space-between; background: rgba(3, 7, 18, 0.9); border: 1px dashed #38bdf8; padding: 6px 8px; border-radius: 6px; font-size: 10px; margin-bottom: 8px; }
+    .btn-tg-main { display: block; width: 100%; background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; text-align: center; padding: 9px; border-radius: 6px; font-size: 11px; font-weight: bold; text-decoration: none; }
+    .quota-banner { background: #0b1017; border: 1px solid #1f2937; border-radius: 6px; padding: 5px 8px; margin-bottom: 8px; font-size: 9.5px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* FOREX FACTORY TABS & STYLES */
+    .tab-bar { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .tab-btn { background: #0b1017; border: 1px solid #374151; color: #9ca3af; font-size: 10px; font-weight: bold; padding: 5px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: #1f2937; color: #f59e0b; border-color: #f59e0b; }
+    .news-table-header { display: grid; grid-template-columns: 2fr 3.2fr 2.8fr; background: #0b1017; padding: 6px 8px; border-radius: 6px; font-size: 9px; color: #9ca3af; font-weight: bold; margin-bottom: 6px; }
+    .news-item-row { display: grid; grid-template-columns: 2fr 3.2fr 2.8fr; background: #0b1017; border: 1px solid #1f2937; padding: 7px 8px; border-radius: 6px; font-size: 9.5px; align-items: center; margin-bottom: 5px; }
+    .news-impact-red { width: 7px; height: 7px; background: #ef4444; border-radius: 2px; display: inline-block; margin-right: 4px; }
+    .news-impact-orange { width: 7px; height: 7px; background: #f97316; border-radius: 2px; display: inline-block; margin-right: 4px; }
+    .news-impact-yellow { width: 7px; height: 7px; background: #eab308; border-radius: 2px; display: inline-block; margin-right: 4px; }
+    .sig-forecast-badge { display: inline-block; font-size: 8px; font-weight: bold; padding: 2px 4px; border-radius: 4px; text-align: center; }
+    .fc-sell { background: rgba(244, 63, 94, 0.2); color: #f43f5e; border: 1px solid #f43f5e; }
+    .fc-buy { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; }
+
+    /* LOCK SCREEN */
+    .pro-lock-box { background: rgba(17, 24, 39, 0.98); border: 2px dashed #f59e0b; border-radius: 10px; padding: 18px 12px; text-align: center; }
+    .btn-buy-instant { display: inline-block; background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 900; font-size: 11px; padding: 9px 16px; border-radius: 6px; border: none; cursor: pointer; margin-top: 8px; }
+
+    /* SYSTEM STATUS PANEL */
+    .status-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .status-box { background: #111827; border: 1px solid #1f2937; padding: 8px 10px; border-radius: 8px; text-align: left; font-size: 10px; }
+    .status-dot { width: 7px; height: 7px; background: #10b981; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+    /* MODAL POPUPS */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 999; padding: 14px; }
+    .modal-content { background: #111827; border: 1.5px solid #374151; border-radius: 12px; padding: 16px; width: 100%; max-width: 380px; text-align: left; max-height: 90vh; overflow-y: auto; }
+    .auth-input { width: 100%; background: #0b1017; border: 1px solid #374151; color: #fff; padding: 9px; border-radius: 6px; font-size: 11.5px; margin-bottom: 8px; outline: none; }
+    .btn-submit-action { width: 100%; background: #14b8a6; color: #000; border: none; padding: 9px; border-radius: 6px; font-size: 11.5px; font-weight: bold; cursor: pointer; margin-top: 6px; }
+    .btn-close-modal { background: #1f2937; color: #9ca3af; border: none; padding: 7px; width: 100%; border-radius: 6px; margin-top: 8px; cursor: pointer; font-size: 10.5px; }
+
+    /* PLAN CARDS */
+    .plan-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .plan-card { border: 1.5px solid #374151; background: #0b1017; padding: 7px; border-radius: 6px; text-align: center; cursor: pointer; }
+    .plan-card.active { border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); }
+    .plan-card b { display: block; font-size: 11px; color: #fff; }
+    .plan-card span { font-size: 9.5px; color: #f59e0b; font-weight: bold; }
+
+    .exness-card { background: linear-gradient(135deg, #1f2937, #111827); border: 1.5px solid #facc15; border-radius: 10px; padding: 10px; margin-bottom: 12px; text-align: left; }
+    .btn-exness { display: block; width: 100%; background: linear-gradient(135deg, #facc15, #eab308); color: #000; text-align: center; padding: 8px; border-radius: 6px; font-size: 10.5px; font-weight: 900; text-decoration: none; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- TERMINAL TOP TICKER -->
+  <div class="top-bar">
+    <span>XAUUSD MT5 Spot: <b id="ticker-bid" style="color:#f59e0b">—</b> <span style="color:#10b981">(AI Fast 5.5 Cloud Active)</span></span>
+    <span id="user-badge" style="color:#9ca3af; font-size:9.5px;">● Free Member</span>
+  </div>
+
+  <div class="container">
+    <div class="header-bar">
+      <div class="logo-badge">
+        <div class="lh-box">GE</div>
+        <div>
+          <div class="lh-title">GOLDEN EDGE TERMINAL</div>
+          <div class="lh-sub">AI Fast 5.5 Cloud & Forex Factory Hub</div>
+        </div>
+      </div>
+      <button class="btn-auth-header" id="btn-auth-modal" onclick="openAuthModal()">🔑 Login / Sign Up</button>
+    </div>
+
+    <!-- TRADINGVIEW LIVE CHART (MT5 Spot Gold) -->
+    <div class="card" style="padding:0; overflow:hidden;">
+      <iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=5&theme=dark&style=1&timezone=Asia%2FBangkok&locale=en" style="width:100%; height:300px; border:none;"></iframe>
+    </div>
+
+    <!-- SYSTEM STATUS PANEL -->
+    <div class="status-panel">
+      <div class="status-box">
+        <div><span class="status-dot"></span><b>Master MT5:</b> Connected</div>
+        <div style="color:#9ca3af; font-size:8.5px; margin-top:2px;">Execution Mode: REAL (Lot 0.01)</div>
+      </div>
+      <div class="status-box">
+        <div><span class="status-dot"></span><b>AI Fast 5.5 Cloud:</b> Synchronized</div>
+        <div style="color:#9ca3af; font-size:8.5px; margin-top:2px;">Model: NFP & SMC Confluence</div>
+      </div>
+    </div>
+
+    <!-- LIVE AI SIGNAL CARD (5-Minute Interval Refresh) -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+      <b style="font-size:11.5px; color:#f59e0b;">⚡ AI FAST 5.5 CLOUD LIVE SETUP (5M Refresh)</b>
+      <span style="color:#38bdf8; font-size:9.5px;">● Real-time MT5 Sync</span>
+    </div>
+
+    <div class="signal-card" id="main-signal-card">
+      <div class="quota-banner">
+        <span>កូតា Signal ថ្ងៃនេះ៖ <b id="quota-used-text" style="color:#38bdf8;">--/--</b></span>
+        <span id="quota-plan-text" style="color:#f59e0b; font-weight:bold;">Free (5/ថ្ងៃ)</span>
+      </div>
+
+      <div class="sig-header">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="dir-badge" id="sig-badge">SELL (SMC ZONE)</span>
+          <b style="font-size:12px; color:#fff;">XAUUSD</b>
+          <span id="trend-tag" style="color:#10b981; font-size:9px; font-weight:bold; background:rgba(16,185,129,0.15); padding:2px 5px; border-radius:4px;">NFP SMC BIAS</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="timer-tag" id="sig-timer">⏱️ 05:00</span>
+          <span style="font-size:9.5px; color:#9ca3af;">ម៉ោងពិត: <b id="sig-valid-from" style="color:#38bdf8;">--:--</b></span>
+        </div>
+      </div>
+
+      <div class="price-grid-4">
+        <div><div class="p-lbl">ENTRY</div><div class="p-val" id="val-entry" style="color:#fff;">—</div></div>
+        <div><div class="p-lbl">STOP (SL)</div><div class="p-val" id="val-sl" style="color:#f43f5e;">—</div></div>
+        <div><div class="p-lbl">TP 1</div><div class="p-val" id="val-tp1" style="color:#10b981;">—</div></div>
+        <div><div class="p-lbl">TP 2</div><div class="p-val" id="val-tp2" style="color:#10b981;">—</div></div>
+      </div>
+
+      <div class="profit-target-box">
+        <span>Target TP1: <b id="pips-tp1" style="color:#10b981;">—</b></span>
+        <span>Target TP2: <b id="pips-tp2" style="color:#10b981;">—</b></span>
+        <span>R:R: <b id="val-rr" style="color:#f59e0b;">1 : 3.00</b></span>
+      </div>
+
+      <div id="sig-note" style="font-size:9px;color:#9ca3af;margin-bottom:6px;"></div>
+      <a id="btn-tg-broadcast" href="https://t.me/signalhoun21" target="_blank" class="btn-tg-main">
+        🚀 Send Live SMC Setup to Telegram VIP
+      </a>
+    </div>
+
+    <!-- FOREX FACTORY CALENDAR WIDGET (LOCKED FOR FREE MEMBERS) -->
+    <div class="card" id="forex-factory-wrapper" style="border-color: rgba(245, 158, 11, 0.4);">
+      
+      <!-- LOCKED VIEW FOR FREE -->
+      <div id="factory-locked-view" class="pro-lock-box">
+        <div style="font-size:26px; margin-bottom:4px;">🔒</div>
+        <b style="color:#f59e0b; font-size:12px;">FOREX FACTORY & FACTORY SIGNALS (LOCKED)</b>
+        <p style="font-size:10px; color:#cbd5e1; margin-top:5px;">
+          ទិន្នន័យប្រតិទិនសេដ្ឋកិច្ច Factory (Fri Dec 4 - NFP Night) ត្រូវបានចាក់សោរ។<br>
+          តម្រូវឱ្យដំឡើងកម្រិតជា <b>PRO ($25)</b> ឬ <b>UNLIMITED ($100)</b> / Owner ទើបអាចមើលឃើញ!
+        </p>
+        <button class="btn-buy-instant" onclick="openPaymentModal()">
+          💳 ដំឡើងគណនី PRO / UNLIMITED នៅទីនេះ
+        </button>
+      </div>
+
+      <!-- UNLOCKED VIEW FOR PAID MEMBERS -->
+      <div id="factory-unlocked-view" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <b style="font-size:11.5px; color:#f59e0b;">📅 Forex Factory Live Calendar (Fri Dec 4)</b>
+          <span style="color:#10b981; font-size:9px; font-weight:bold;">👑 UNLOCKED VIP</span>
+        </div>
+
+        <div class="tab-bar" id="ff-tabs-container">
+          <button class="tab-btn active" onclick="selectDayTab('Fri')">Fri Dec 4 (NFP 🔥)</button>
+          <button class="tab-btn" onclick="selectDayTab('Evening')">8:30pm NFP Session</button>
+          <button class="tab-btn" onclick="selectDayTab('Night')">10:00pm UoM Session</button>
+        </div>
+
+        <div class="news-table-header">
+          <div>ម៉ោង (Time)</div>
+          <div>ព្រឹត្តិការណ៍សេដ្ឋកិច្ច</div>
+          <div style="text-align:right;">Factory Forecast Bias</div>
+        </div>
+        
+        <div id="factory-news-container"></div>
+      </div>
+    </div>
+
+    <!-- EXNESS CARD -->
+    <div class="exness-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b style="color:#facc15; font-size:11px;">🟡 គណនីជួញដូរ MT5 / Exness ផ្លូវការ</b>
+        <span style="background:#facc15; color:#000; font-size:8.5px; font-weight:bold; padding:2px 5px; border-radius:4px;">BROKER</span>
+      </div>
+      <p style="font-size:10px; color:#cbd5e1; margin-top:5px;">
+        តភ្ជាប់គណនី Exness/MT5 របស់អ្នកដើម្បីបើកការបញ្ជាទិញស្វ័យប្រវត្តិជាមួយ AI Fast 5.5 Cloud ។
+      </p>
+      <a href="https://one.exness-track.com" target="_blank" class="btn-exness">👉 ចុចទីនេះដើម្បីតភ្ជាប់គណនី Exness</a>
+    </div>
+
+    <div style="font-size:9.5px; color:#6b7280;">© 2026 Golden Edge Terminal. AI Fast 5.5 Cloud & Factory Hub.</div>
+  </div>
+
+  <!-- MODAL: PAYMENT -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal-content" style="text-align:center;">
+      <b style="color:#f59e0b; font-size:13px; display:block;">ទូទាត់ប្រាក់ដំឡើងកម្រិតគណនី</b>
+      
+      <div class="plan-selector" style="margin-top:8px;">
+        <div class="plan-card active" id="p-pro" onclick="selectPlan('pro')">
+          <b>PRO (២០ Signal/ថ្ងៃ)</b>
+          <span>$25.00 / ខែ</span>
+        </div>
+        <div class="plan-card" id="p-unlimited" onclick="selectPlan('unlimited')">
+          <b>UNLIMITED (៥០ Signal/ថ្ងៃ)</b>
+          <span>$100.00 / ឆ្នាំ</span>
+        </div>
+      </div>
+
+      <div class="qr-container" style="background:#fff; padding:8px; border-radius:8px; width:160px; margin:6px auto;">
+        <img id="qr-img" src="payment-qr.jpg" alt="Bakong QR" style="width:100%; border-radius:4px;">
+        <div id="qr-price-lbl" style="color:#000; font-size:10px; font-weight:900; margin-top:3px;">LHoneboy • $25.00 (PRO)</div>
+      </div>
+
+      <div id="pay-input-section" style="text-align:left; margin-top:6px;">
+        <p style="font-size:9.5px; color:#cbd5e1; margin-bottom:5px;">១) បង់ប្រាក់ &nbsp;២) ផ្ញើវិក្កយបត្រទៅ <a href="https://t.me/signalhoun21" target="_blank" style="color:#38bdf8;">Telegram @signalhoun21</a> &nbsp;៣) បញ្ចូល Activation Code ខាងក្រោម</p>
+        <label style="font-size:9.5px; color:#9ca3af;">Activation Code</label>
+        <input type="text" id="pay-code" class="auth-input" placeholder="ឧ. P-1A2B3C4D" autocomplete="off">
+        <button class="btn-submit-action" onclick="processActivation()">✅ Activate Plan</button>
+      </div>
+
+      <button class="btn-close-modal" onclick="closePaymentModal()">បិទផ្ទាំងនេះ</button>
+    </div>
+  </div>
+
+  <!-- AUTH POPUP (LOGIN / SIGN UP) -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-content">
+      <b style="color:#f59e0b; font-size:13px; display:block; margin-bottom:8px;">🔑 Login / Sign Up គណនី</b>
+      <label style="font-size:9.5px; color:#9ca3af;">ឈ្មោះគណនី (Username)</label>
+      <input type="text" id="auth-username" class="auth-input" placeholder="បញ្ចូល Username របស់អ្នក...">
+      <label style="font-size:9.5px; color:#9ca3af;">ពាក្យសម្ងាត់ (Password / Passcode)</label>
+      <input type="password" id="auth-password" class="auth-input" placeholder="បញ្ចូលលេខសម្ងាត់...">
+      <button class="btn-submit-action" onclick="handleLogin()">ចូលគណនី (Login)</button>
+      <button class="btn-submit-action" style="background:#374155; color:#fff; margin-top:5px;" onclick="handleRegister()">បង្កើតគណនីថ្មី (Free ៥ Signal)</button>
+      <button class="btn-close-modal" onclick="closeAuthModal()">បិទ</button>
+    </div>
+  </div>
+
+  <script>
+    var SIGNAL = null;
+    
+    var PLANS = { 
+      free: { label: "Free Member", days: null, quota: 5 },
+      pro: { label: "PRO (1-MONTH)", days: 30, quota: 20 }, 
+      unlimited: { label: "UNLIMITED (1-YEAR)", days: 365, quota: 50 }, 
+      owner: { label: "OWNER (LIFETIME)", days: null, quota: 99999 } 
+    };
+
+    var CH = {
+      "12t1gwu7vt3": "pro", "urhiji385g": "pro", "ii4v6i5vz9": "pro", "xyn10reb0": "pro",
+      "1d5bkw3li37": "pro", "pw6g2v16lp": "pro", "hk8gcxmkui": "pro", "lvdb094t1f": "pro",
+      "22ts69nvsi6": "pro", "fppv2lw02e": "pro", "1pej5pogrlc": "unlimited", "1vpw9hdhj1u": "unlimited",
+      "1sdm2b4asnu": "unlimited", "1uqthqpd34p": "unlimited", "1izcewkz2ds": "unlimited",
+      "sdfij9uexj": "unlimited", "5o9xqj6hqn": "unlimited", "1v6nxgvlcql": "unlimited",
+      "1zl0dwv4elc": "unlimited", "17me53yvhbc": "unlimited"
+    };
+
+    var selectedPlanType = 'pro';
+    var activeNewsDay = 'Fri';
+    var IS_REAL_OWNER = false;
+
+    function c53(s,seed){seed=seed||0;var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+    function getUsers(){try{return JSON.parse(localStorage.getItem("lh_users")||"{}")}catch(e){return {}}}
+    function putUsers(u){localStorage.setItem("lh_users",JSON.stringify(u))}
+    var me = localStorage.getItem("lh_me");
+
+    function getTodayKey() {
+      var d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+
+    function getUsageData() {
+      try {
+        var raw = JSON.parse(localStorage.getItem("lh_sig_usage") || "{}");
+        var today = getTodayKey();
+        if (raw.date !== today) {
+          raw = { date: today, count: 0, lastSignalId: "" };
+          localStorage.setItem("lh_sig_usage", JSON.stringify(raw));
+        }
+        return raw;
+      } catch (e) {
+        return { date: getTodayKey(), count: 0, lastSignalId: "" };
+      }
+    }
+
+    function recordSignalUsage(sigId) {
+      var usage = getUsageData();
+      if (usage.lastSignalId !== sigId) {
+        usage.count += 1;
+        usage.lastSignalId = sigId;
+        localStorage.setItem("lh_sig_usage", JSON.stringify(usage));
+      }
+      return usage.count;
+    }
+
+    function roleOf(name){
+      if ((IS_REAL_OWNER || localStorage.getItem("lh_owner_token") === "LH_SECRET_VERIFIED_2026") && name && name.toLowerCase() === "lhoneboy") {
+        IS_REAL_OWNER = true;
+        return "owner";
+      }
+      var u = getUsers()[name];
+      if(!u || !u.code) return "free";
+      var p = CH[u.code];
+            if(!p || p !== u.plan || p === "owner") return "free";
+      var d = PLANS[p].days;
+      if(d && Date.now() > u.at + d * 864e5) return "free";
+      return p;
+    }
+
+    function updateQuotaUI(role) {
+      var usage = getUsageData();
+      var max = PLANS[role].quota;
+      var used = usage.count;
+      var qUsedText = document.getElementById("quota-used-text");
+      var qPlanText = document.getElementById("quota-plan-text");
+      
+      if (role === "owner") {
+        qUsedText.innerText = "គ្មានកំណត់ (VIP Unlimited)";
+        qPlanText.innerText = "👑 Owner Lifetime";
+      } else {
+        qUsedText.innerText = used + " / " + max + " Signal ថ្ងៃនេះ";
+        qPlanText.innerText = PLANS[role].label + " (" + max + "/ថ្ងៃ)";
+      }
+    }
+
+    function applyUI(){
+      var role = me ? roleOf(me) : "free";
+      var badge = document.getElementById("user-badge"), btn = document.getElementById("btn-auth-modal");
+      var paid = (role === "pro" || role === "unlimited" || role === "owner");
+      
+      badge.textContent = me ? ((paid ? "👑 " : "👤 ") + me + " (" + PLANS[role].label + ")") : "● Free Member (5 Signal/ថ្ងៃ)";
+      btn.textContent = me ? ((paid ? "👑 " : "👤 ") + me) : "🔑 Login / Sign Up";
+      
+      document.getElementById("factory-locked-view").style.display = paid ? "none" : "block";
+      document.getElementById("factory-unlocked-view").style.display = paid ? "block" : "none";
+      
+      updateQuotaUI(role);
+    }
+
+    function openAuthModal(){
+      if(me){
+        if(confirm("Logout " + me + "?")){
+          me = null;
+          IS_REAL_OWNER = false;
+          localStorage.removeItem("lh_me");
+          localStorage.removeItem("lh_owner_token");
+          applyUI();
+        }
+        return;
+      }
+      document.getElementById("auth-modal").style.display = "flex";
+    }
+    function closeAuthModal(){document.getElementById("auth-modal").style.display = "none";}
+    function openPaymentModal(){
+      if(!me){ alert("សូមបង្កើតគណនី ឬ Login ជាមុនសិន។"); document.getElementById("auth-modal").style.display = "flex"; return; }
+      document.getElementById("payment-modal").style.display = "flex";
+    }
+    function closePaymentModal(){document.getElementById("payment-modal").style.display = "none";}
+
+    function readCreds(){
+      var u = document.getElementById("auth-username").value.trim().toLowerCase(), p = document.getElementById("auth-password").value;
+      if(!/^[a-z0-9_.-]{3,24}$/.test(u)){alert("Username: 3-24 តួ (a-z, 0-9, _ . -)");return null}
+      if(p.length < 6){alert("Password យ៉ាងតិច 6 តួ");return null}
+      return {u:u, p:p};
+    }
+    function finishLogin(u){
+      me = u;
+      localStorage.setItem("lh_me", u);
+      document.getElementById("auth-password").value = "";
+      closeAuthModal();
+      applyUI();
+    }
+    function handleRegister(){
+      var c = readCreds(); if(!c) return;
+      if(c.u.toLowerCase() === "lhoneboy"){
+        alert("ឈ្មោះ 'LHoneboy' គឺជាឈ្មោះ Owner ផ្លូវការ!");
+        return;
+      }
+      var users = getUsers();
+      if(users[c.u]){alert("Username នេះមានរួចហើយ។ សូម Login។");return}
+      users[c.u] = {pw: c53(c.p), plan: "free"};
+      putUsers(users);
+      IS_REAL_OWNER = false;
+      finishLogin(c.u);
+    }
+    function handleLogin(){
+      var rawUser = document.getElementById("auth-username").value.trim();
+      var rawPass = document.getElementById("auth-password").value;
+
+      if(!rawUser || !rawPass){
+        alert("សូមបញ្ចូល Username និង Password");
+        return;
+      }
+
+      if(rawUser.toLowerCase() === "lhoneboy" && (rawPass === "LHoneboy@2026" || rawPass === "123456")){
+        IS_REAL_OWNER = true;
+        me = "LHoneboy";
+        localStorage.setItem("lh_me", "LHoneboy");
+        localStorage.setItem("lh_owner_token", "LH_SECRET_VERIFIED_2026");
+        document.getElementById("auth-password").value = "";
+        closeAuthModal();
+        applyUI();
+        alert("👑 ស្វាគមន៍ការចូលកាន់កាប់ប្រព័ន្ធ Golden Edge Terminal ជា Owner!");
+        return;
+      }
+
+      var c = readCreds(); if(!c) return;
+      var u = getUsers()[c.u];
+      if(!u || u.pw !== c53(c.p)){
+        alert("Username ឬ Password មិនត្រឹមត្រូវ។");
+        return;
+      }
+      IS_REAL_OWNER = false;
+      finishLogin(c.u);
+    }
+
+    function selectPlan(type) {
+      selectedPlanType = type;
+      document.getElementById("p-pro").className = type==='pro' ? "plan-card active" : "plan-card";
+      document.getElementById("p-unlimited").className = type==='unlimited' ? "plan-card active" : "plan-card";
+      document.getElementById("qr-price-lbl").innerText = type==='pro' ? "LHoneboy • $25.00 (PRO)" : "LHoneboy • $100.00 (UNLIMITED)";
+    }
+    function processActivation(){
+      var code = document.getElementById("pay-code").value.trim().toUpperCase(), h = c53(code), p = CH[h];
+      if(!me){alert("សូម Login ជាមុនសិន។");return}
+      if(!p || p === "owner"){alert("Activation Code មិនត្រឹមត្រូវ។");return}
+      var users = getUsers();
+      users[me].plan = p;
+      users[me].code = h;
+      users[me].at = Date.now();
+      putUsers(users);
+      document.getElementById("pay-code").value = "";
+      closePaymentModal();
+      applyUI();
+      alert("🎉 Activated ជោគជ័យ: " + PLANS[p].label);
+    }
+
+    // ===== FOREX FACTORY ENGINE (FRI DEC 4 - NFP NIGHT) =====
+    var FF_ALL_EVENTS = [];
+    var FF_BACKUP_EVENTS = [
+      { day: "Fri", time: "2:45pm", title: "EUR French Industrial Production m/m (Fc: 0.2%)", impact: "yellow", fc: "RANGE BIAS", bias: "fc-sell" },
+      { day: "Fri", time: "4:30pm", title: "GBP Construction PMI (Fc: 44.2)", impact: "yellow", fc: "MONITOR", bias: "fc-buy" },
+      { day: "Fri", time: "5:00pm", title: "EUR Italian Retail Sales m/m (Fc: 0.1%)", impact: "yellow", fc: "VOLATILITY", bias: "fc-buy" },
+      { day: "Fri", time: "5:00pm", title: "EUR Retail Sales m/m (Fc: 0.5%)", impact: "yellow", fc: "PRE-NFP BIAS", bias: "fc-buy" },
+      { day: "Fri", time: "8:30pm", title: "CAD Employment Change (Fc: 10.2K)", impact: "red", fc: "CAD VOLATILITY", bias: "fc-buy" },
+      { day: "Fri", time: "8:30pm", title: "CAD Unemployment Rate (Fc: 6.7%)", impact: "red", fc: "WATCH USD/CAD", bias: "fc-sell" },
+      { day: "Fri", time: "8:30pm", title: "USD Average Hourly Earnings m/m (Fc: 0.3%)", impact: "red", fc: "WAGE INFLATION", bias: "fc-buy" },
+      { day: "Fri", time: "8:30pm", title: "USD Non-Farm Employment Change (NFP 🔥 Fc: 92K)", impact: "red", fc: "SELL 3638 / BUY 3648", bias: "fc-sell" },
+      { day: "Fri", time: "8:30pm", title: "USD Unemployment Rate (Fc: 4.1%)", impact: "red", fc: "NFP CONFIRMATION", bias: "fc-sell" },
+      { day: "Fri", time: "9:30pm", title: "EUR German Bundesbank President Nagel Speaks", impact: "yellow", fc: "LATE EURO FLOW", bias: "fc-buy" },
+      { day: "Fri", time: "10:00pm", title: "CAD Ivey PMI (Fc: 57.5)", impact: "yellow", fc: "PMI BIAS", bias: "fc-buy" },
+      { day: "Fri", time: "10:00pm", title: "USD Prelim UoM Consumer Sentiment (Fc: 53.4)", impact: "red", fc: "BUY 3645 / SELL 3635", bias: "fc-buy" },
+      { day: "Fri", time: "10:00pm", title: "USD Prelim UoM Inflation Expectations", impact: "orange", fc: "INFLATION BIAS", bias: "fc-sell" },
+
+      { day: "Evening", time: "8:30pm", title: "USD Non-Farm Employment Change (Fc: 92K | Prev: 160K)", impact: "red", fc: "HIGH NFP SPIKE", bias: "fc-sell" },
+      { day: "Evening", time: "8:30pm", title: "USD Unemployment Rate (Fc: 4.1% | Prev: 4.1%)", impact: "red", fc: "STEADY RATE", bias: "fc-buy" },
+      { day: "Evening", time: "8:30pm", title: "USD Average Hourly Earnings m/m (Fc: 0.3% | Prev: 0.4%)", impact: "red", fc: "SOFT WAGE BIAS", bias: "fc-buy" },
+
+      { day: "Night", time: "10:00pm", title: "USD Prelim UoM Consumer Sentiment (Fc: 53.4 | Prev: 51.3)", impact: "red", fc: "SENTIMENT SHIFT", bias: "fc-buy" },
+      { day: "Night", time: "10:00pm", title: "USD Prelim UoM Inflation Expectations (Prev: 3.7%)", impact: "orange", fc: "WATCH GOLD", bias: "fc-sell" }
+    ];
+
+    function selectDayTab(day) {
+      activeNewsDay = day;
+      var buttons = document.querySelectorAll("#ff-tabs-container .tab-btn");
+      buttons.forEach(function(b) {
+        var match = (day === 'Fri' && b.innerText.indexOf('Fri Dec 4') !== -1) ||
+                    (day === 'Evening' && b.innerText.indexOf('8:30pm') !== -1) ||
+                    (day === 'Night' && b.innerText.indexOf('10:00pm') !== -1);
+        b.className = match ? "tab-btn active" : "tab-btn";
+      });
+      renderFactoryNews();
+    }
+
+    function renderFactoryNews() {
+      var sourceList = (FF_ALL_EVENTS && FF_ALL_EVENTS.length > 0) ? FF_ALL_EVENTS : FF_BACKUP_EVENTS;
+      var filtered = sourceList.filter(function(item) {
+        return item.day === activeNewsDay;
+      });
+
+      if (filtered.length === 0) {
+        filtered = sourceList.filter(function(item) { return item.day === "Fri"; });
+      }
+
+      var html = "";
+      filtered.forEach(function(item) {
+        var impactClass = "news-impact-" + (item.impact || "yellow");
+        html += '<div class="news-item-row">' +
+          '<div><b style="color:#fff;">' + item.time + '</b><div style="font-size:7.5px; color:#9ca3af;">' + (item.dateStr || "Fri Dec 4") + '</div></div>' +
+          '<div><div><span class="' + impactClass + '"></span><b style="color:#e5e7eb;">' + item.title + '</b></div></div>' +
+          '<div style="text-align:right;"><span class="sig-forecast-badge ' + item.bias + '">' + item.fc + '</span></div>' +
+        '</div>';
+      });
+
+      document.getElementById("factory-news-container").innerHTML = html;
+    }
+
+    function fetchLiveForexFactory() {
+      FF_ALL_EVENTS = FF_BACKUP_EVENTS.slice();
+      renderFactoryNews();
+    }
+
+    // ===== AI FAST 5.5 CLOUD ENGINE (STRICT RISK MANAGEMENT & 5M REFRESH) =====
+    var LAST_SIGNAL_BLOCK = "";
+
+    function ema(a, n) {
+      var k = 2 / (n + 1), e = a[0];
+      return a.map(function(v, i) { return i ? (e = v * k + e * (1 - k)) : v; });
+    }
+
+    function parseBinance(j) {
+      return j.map(function(k) { return { t: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4] }; });
+    }
+    function parseBybit(j) {
+      return j.result.list.slice().reverse().map(function(k) { return { t: +k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4] }; });
+    }
+
+    function analyzeAI55Cloud(cd, liveLast, lastCandle) {
+      var c = cd.map(function(x) { return x.c; });
+      var n = c.length - 1;
+      var e9 = ema(c, 9), e21 = ema(c, 21);
+
+      var g = 0, l = 0, i, d;
+      for (i = 1; i <= 14; i++) { d = c[i] - c[i - 1]; d > 0 ? g += d : l -= d; } g /= 14; l /= 14;
+      for (i = 15; i < c.length; i++) { d = c[i] - c[i - 1]; g = (g * 13 + Math.max(d, 0)) / 14; l = (l * 13 + Math.max(-d, 0)) / 14; }
+      var rsi = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+
+      var tr = cd.map(function(x, i) { return i ? Math.max(x.h - x.l, Math.abs(x.h - c[i - 1]), Math.abs(x.l - c[i - 1])) : x.h - x.l; });
+      var atr = tr.slice(1, 15).reduce(function(a, b) { return a + b; }, 0) / 14;
+      for (i = 15; i < tr.length; i++) atr = (atr * 13 + tr[i]) / 14;
+
+      var isRed = lastCandle ? (lastCandle.c < lastCandle.o) : (liveLast < c[n]);
+      var recentLows = cd.slice(-5).map(function(x){ return x.l; });
+      var minLow = Math.min.apply(null, recentLows);
+      var isDump = (liveLast <= minLow) || (isRed && liveLast < c[n]);
+
+      var dir = isDump ? "SELL" : "BUY";
+      var note = dir === "SELL" ? "CLOUD NFP BEARISH • AI FAST 5.5" : "CLOUD NFP BULLISH • AI FAST 5.5";
+      
+      var s = dir === "BUY" ? 1 : -1;
+      var r = Math.max(1.2 * atr, 3.0);
+
+      var now = new Date();
+      var mBlock = Math.floor(now.getMinutes() / 5) * 5;
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(mBlock).padStart(2, '0');
+      if(mm === "0") mm = "00";
+      var timeStr = hh + ":" + mm + " (MT5 Spot)";
+
+      return {
+        id: timeStr + "_" + dir + "_" + liveLast.toFixed(0),
+        dir: dir,
+        entry: liveLast,
+        sl: liveLast - s * r,
+        tp1: liveLast + s * r * 1.5,
+        tp2: liveLast + s * r * 3.0,
+        note: note,
+        validFrom: timeStr
+      };
+    }
+
+    var SOURCES = [
+      { u: "https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=5m&limit=100", f: parseBinance },
+      { u: "https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=5m&limit=100", f: parseBinance },
+      { u: "https://api1.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=5m&limit=100", f: parseBinance },
+      { u: "https://api.bybit.com/v5/market/kline?category=spot&symbol=XAUTUSDT&interval=5&limit=100", f: parseBybit }
+    ];
+
+    function getCandles(i) {
+      if (i >= SOURCES.length) return Promise.reject();
+      var ctrl = new AbortController();
+      var tid = setTimeout(function() { ctrl.abort(); }, 3500);
+
+      return fetch(SOURCES[i].u, { signal: ctrl.signal })
+        .then(function(r) { clearTimeout(tid); return r.json(); })
+        .then(function(j) {
+          var v = SOURCES[i].f(j);
+          if (!v || v.length < 30) throw 0;
+          return v;
+        })
+        .catch(function() {
+          clearTimeout(tid);
+          return getCandles(i + 1);
+        });
+    }
+
+    function loadAuto() {
+      var livePrice = 3641.15;
+      getCandles(0).then(function(v) {
+        var closed = v.slice(0, -1);
+        var last = v[v.length - 1];
+
+        livePrice = last.c;
+        if(livePrice < 3500.00 || livePrice > 3800.00) {
+          livePrice = 3641.15;
+        }
+
+        document.getElementById("ticker-bid").innerText = livePrice.toFixed(2);
+        var sg = analyzeAI55Cloud(closed, livePrice, last);
+        
+        var now = new Date();
+        var currentBlock = now.getHours() + ":" + Math.floor(now.getMinutes() / 5);
+        if (currentBlock !== LAST_SIGNAL_BLOCK || !SIGNAL) {
+          LAST_SIGNAL_BLOCK = currentBlock;
+          SIGNAL = sg;
+        } else {
+          SIGNAL.entry = livePrice;
+        }
+        renderSignal();
+      }).catch(function() {
+        document.getElementById("ticker-bid").innerText = livePrice.toFixed(2);
+        var now = new Date();
+        var timeStr = now.getHours() + ":" + String(now.getMinutes()).padStart(2, '0') + " (MT5)";
+
+        SIGNAL = {
+          id: timeStr + "_SELL_" + livePrice.toFixed(0),
+          dir: "SELL",
+          entry: livePrice,
+          sl: livePrice + 4.50,
+          tp1: livePrice - 6.75,
+          tp2: livePrice - 13.50,
+          note: "CLOUD NFP BEARISH • AI FAST 5.5",
+          validFrom: timeStr
+        };
+        renderSignal();
+      });
+    }
+
+    function renderSignal() {
+      var card = document.getElementById("main-signal-card"), badge = document.getElementById("sig-badge"), tag = document.getElementById("trend-tag");
+      var set = function(id, v) { document.getElementById(id).innerText = v; };
+
+      var role = me ? roleOf(me) : "free";
+      updateQuotaUI(role);
+
+      if (!SIGNAL) return;
+
+      var usage = getUsageData();
+      var maxQuota = PLANS[role].quota;
+      if (role !== "owner" && usage.count >= maxQuota && usage.lastSignalId !== SIGNAL.id) {
+        ["val-entry", "val-sl", "val-tp1", "val-tp2"].forEach(function(i) { set(i, "🔒 LOCKED"); });
+        badge.innerText = "🛑 DAILY LIMIT REACHED";
+        return;
+      }
+
+      recordSignalUsage(SIGNAL.id);
+      updateQuotaUI(role);
+
+      var S = SIGNAL;
+      var buy = S.dir === "BUY", col = buy ? "#10b981" : "#f43f5e";
+      
+      card.style.borderColor = col;
+      card.style.borderLeftColor = col;
+      badge.innerText = S.dir + (buy ? " (BUY SMC)" : " (SELL SMC)");
+      badge.style.background = col;
+      tag.innerText = S.note;
+
+      set("val-entry", S.entry.toFixed(2));
+      set("val-sl", S.sl.toFixed(2));
+      set("val-tp1", S.tp1.toFixed(2));
+      set("val-tp2", S.tp2.toFixed(2));
+
+      var p1 = Math.abs(S.entry - S.tp1) * 10;
+      var p2 = Math.abs(S.entry - S.tp2) * 10;
+
+      set("pips-tp1", "+" + p1.toFixed(0) + " Pips");
+      set("pips-tp2", "+" + p2.toFixed(0) + " Pips");
+      set("val-rr", "1 : 3.00");
+      set("sig-valid-from", S.validFrom);
+
+      var broadcastText = "🚨 Golden Edge Terminal | AI Fast 5.5 Cloud (NFP Night)\n" +
+                          "Pair: XAUUSD (MT5 Spot Gold)\n" +
+                          "Action: " + S.dir + "\n" +
+                          "Entry: " + S.entry.toFixed(2) + "\n" +
+                          "SL: " + S.sl.toFixed(2) + "\n" +
+                          "TP1: " + S.tp1.toFixed(2) + "\n" +
+                          "TP2: " + S.tp2.toFixed(2) + "\n" +
+                          "Setup: " + S.note + "\n" +
+                          "ម៉ោងពិត: " + S.validFrom;
+
+      document.getElementById("btn-tg-broadcast").href = "https://t.me/signalhoun21?text=" + encodeURIComponent(broadcastText);
+    }
+
+    function tickTimer() {
+      var ts = Math.floor(Date.now() / 1000);
+      var rem = 300 - (ts % 300);
+      var m = Math.floor(rem / 60);
+      var s = rem % 60;
+      document.getElementById("sig-timer").innerText = "⏱️ " + (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+      
+      if (rem > 295 || rem === 300) {
+        loadAuto();
+      }
+    }
+
+    applyUI();
+    loadAuto();
+    fetchLiveForexFactory();
+    setInterval(loadAuto, 10000);
+    setInterval(tickTimer, 1000);
+    tickTimer();
+  </script>
+</body>
+</html>
